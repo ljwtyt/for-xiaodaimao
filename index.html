@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#030712" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="小狗提前为小呆猫点亮的冬日3D极光圣诞树 · 藏着免费小笨奶茶蛋糕券、我们的星空约定与3D星光小呆猫魔法。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="送给小呆猫的极光圣诞树 ✨ 冬日星光夜" />
+  <meta property="og:description" content="天冷了要多多穿衣服 · 点亮专属于小呆猫的 3D 极光圣诞树与我们的约定 🐶×🐱" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
+  <title>送给小呆猫的极光圣诞树 · 冬日星光夜</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fullscreen 3D Aurora & Sculpted Particle Christmas Tree Canvas -->
+  <canvas id="sceneCanvas" aria-label="极光星空3D交互式圣诞树"></canvas>
+
+  <!-- Top-Right Quick Romantic Utility Capsule -->
+  <div class="quick-capsule" id="quickCapsule" aria-label="快捷浪漫互动">
+    <button class="capsule-btn" id="btnFlyIn" type="button" title="重播圣诞树从远到近3D推进登场">
+      <span>🎬</span><span class="capsule-text">登场</span>
+    </button>
+    <button class="capsule-btn" id="btnMeteors" type="button" title="召唤极光流星雨一起许愿">
+      <span>🌠</span><span class="capsule-text">流星雨</span>
+    </button>
+    <button class="capsule-btn" id="btnPoster" type="button" title="生成高清冬日星光纪念卡保存相册">
+      <span>📸</span><span class="capsule-text">纪念卡</span>
+    </button>
+    <button class="capsule-btn" id="btnPureView" type="button" title="隐藏界面纯净欣赏或录屏">
+      <span id="pureViewIcon">👁️</span><span class="capsule-text" id="pureViewText">纯净</span>
+    </button>
+  </div>
+
+  <!-- Subtle Exit Pure View Pill -->
+  <button class="exit-pure-btn" id="btnExitPure" type="button">✨ 恢复界面</button>
+
+  <!-- Minimal Top-Left Header (Leaves Center Aurora & Optical Star Unobstructed) -->
+  <header class="hero-header" id="heroHeader">
+    <div class="hero-eyebrow" id="heroEyebrow">WINTER STARLIGHT · FOR XIAODAIMAO</div>
+    <h1 class="hero-title" id="heroTitle">送给小呆猫的极光圣诞树</h1>
+    <p class="hero-subtitle" id="heroSubtitle">天冷了要多多穿衣服 </p>
+  </header>
+
+  <!-- Elegant Silver-White Calligraphic Script on the Frozen Lake (No "Merry Christmas") -->
+  <div class="lake-script" aria-hidden="true">
+    <div class="lake-script-main">For My Little Cat</div>
+    <div class="lake-script-sub">致小呆猫 · 拖动旋转 · 双击变形（爱心 / 3D小呆猫 / 星云）· 长按蓄力</div>
+  </div>
+
+  <!-- Floating Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Minimal Floating Glass Control Dock -->
+  <nav class="control-dock" id="controlDock" aria-label="圣诞树互动控制栏">
+    <button class="dock-btn highlight-btn" id="btnMorph" type="button" title="3D粒子形态变形：圣诞树 / 跳动爱心 / 3D小呆猫 / 极光星云">
+      <span class="dock-icon" id="morphIcon">💖</span>
+      <span class="dock-label" id="morphLabel">变爱心</span>
+    </button>
+    <button class="dock-btn" id="btnTheme" type="button" title="切换极光与圣诞树配色">
+      <span class="dock-icon">🎨</span>
+      <span class="dock-label" id="themeLabel">冰晶极光</span>
+    </button>
+    <button class="dock-btn" id="btnPact" type="button" title="查看并添加小狗与小呆猫的约定">
+      <span class="dock-icon">📜</span>
+      <span class="dock-label">约定</span>
+    </button>
+    <button class="dock-btn" id="btnCoupons" type="button" title="领取免费小笨奶茶券和小笨蛋糕券">
+      <span class="dock-icon">🎟️</span>
+      <span class="dock-label">小笨券</span>
+    </button>
+    <button class="dock-btn" id="btnWish" type="button" title="写下星愿挂上圣诞树">
+      <span class="dock-icon">⭐</span>
+      <span class="dock-label">挂星愿</span>
+    </button>
+    <button class="dock-btn" id="btnSnow" type="button" title="开启/关闭冬夜魔法暴雪">
+      <span class="dock-icon">❄️</span>
+      <span class="dock-label" id="snowLabel">暴雪</span>
+    </button>
+    <button class="dock-btn" id="btnFireworks" type="button" title="在极光夜空绽放爱心烟花秀">
+      <span class="dock-icon">🎆</span>
+      <span class="dock-label">烟花秀</span>
+    </button>
+    <button class="dock-btn" id="btnMusic" type="button" title="开启/关闭冬夜离线水晶八音盒">
+      <span class="dock-icon" id="musicIcon">🎵</span>
+      <span class="dock-label" id="musicLabel">八音盒</span>
+    </button>
+  </nav>
+
+  <!-- Opening Welcome Curtain -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card">
+      <div class="welcome-glow-orb" aria-hidden="true">🎄</div>
+      <div class="welcome-badge">🐶 × 🐱 · <span id="welcomeTag">致全世界最可爱的小呆猫</span></div>
+      <h2 class="welcome-title" id="welcomeTitle">小狗提前为你点亮一棵圣诞树</h2>
+      <p class="welcome-desc" id="welcomeDesc">
+        天冷了，小呆猫记得多穿点衣服。点亮这棵极光圣诞树，里面藏着免费的小笨奶茶券和小笨蛋糕券，还有我们一起写下的专属约定。
+      </p>
+      <button class="welcome-cta" id="btnLightUp" type="button">
+        <span id="welcomeButtonText">点亮圣诞树 ✨</span>
+      </button>
+      <div class="welcome-subtip">建议开启声音 · 支持双指缩放、变身 3D 小呆猫与极光流星雨 ✨</div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Ornament Note / Wish Card -->
+  <div class="modal-backdrop" id="ornamentModal" aria-hidden="true">
+    <div class="modal-card ornament-card" role="dialog" aria-modal="true" aria-labelledby="ornModalTitle">
+      <button class="modal-close" data-close="ornamentModal" aria-label="关闭">✕</button>
+      <div class="orn-badge-wrap">
+        <div class="orn-orb" id="ornModalOrb">🐱</div>
+        <span class="orn-tag" id="ornModalTag">小狗的真心话</span>
+      </div>
+      <h3 class="orn-title" id="ornModalTitle">标题</h3>
+      <p class="orn-body" id="ornModalBody">正文内容</p>
+      <div class="orn-footer" id="ornModalFooter">—— 小狗</div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Our Starlight Pact (我们的约定 — Supports Adding New Cloud-Saved Promises!) -->
+  <div class="modal-backdrop" id="pactModal" aria-hidden="true">
+    <div class="modal-card pact-modal-card" role="dialog" aria-modal="true" aria-labelledby="pactTitle">
+      <button class="modal-close" data-close="pactModal" aria-label="关闭">✕</button>
+      <div class="pact-header">
+        <div class="pact-eyebrow" id="pactEyebrow">OUR PROMISE · 星空见证</div>
+        <h3 class="pact-title" id="pactTitle">小狗与小呆猫的约定</h3>
+        <p class="pact-sub" id="pactSubtitle">白纸黑字写进星光里，随时可以继续添加新约定，云端永久保存 ✨</p>
+      </div>
+      <ol class="pact-list" id="pactList"></ol>
+
+      <!-- Add New Cloud-Saved Promise Form -->
+      <div class="pact-add-box">
+        <div class="pact-add-head">
+          <span class="pact-add-title" id="pactCloudBadge">☁️ 添加新约定（云端永久保存 · 双方同步）</span>
+        </div>
+        <div class="pact-add-row">
+          <input type="text" id="pactNewInput" class="pact-add-input" maxlength="120" placeholder="写下一条新约定，例如：下雨天小狗要来接小呆猫…" />
+          <button type="button" id="btnAddPact" class="pact-add-btn">加入 ✨</button>
+        </div>
+      </div>
+
+      <div class="pact-footer">
+        <div class="pact-seal-watermark" id="pactSealWatermark" aria-hidden="true">🐾 星空契约 · 已按爪生效</div>
+        <button type="button" class="pact-sign-btn" id="btnSignPact">🐶 小狗按爪画押 · 永久生效</button>
+        <div class="pact-signed-note" id="pactSignedNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Dedicated Luxury Gift Coupon Wallet -->
+  <div class="modal-backdrop" id="couponsModal" aria-hidden="true">
+    <div class="modal-card coupons-modal-card" role="dialog" aria-modal="true" aria-labelledby="couponsModalHeading">
+      <button class="modal-close" data-close="couponsModal" aria-label="关闭">✕</button>
+      <div class="coupons-modal-eyebrow">🐶 小狗特供 · 永久有效</div>
+      <h3 class="coupons-modal-heading" id="couponsModalHeading">小呆猫的免费小笨券包 🎟️</h3>
+      <p class="coupons-modal-sub">天冷了记得多穿衣服～点击券面盖上小狗爪印，还能一键复制「微信兑现令」发给小狗立刻安排！</p>
+      <div class="coupons-list" id="walletCouponsList"></div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Hang a Custom Wish Ornament on the 3D Tree -->
+  <div class="modal-backdrop" id="wishModal" aria-hidden="true">
+    <div class="modal-card wish-card" role="dialog" aria-modal="true" aria-labelledby="wishModalHeading">
+      <button class="modal-close" data-close="wishModal" aria-label="关闭">✕</button>
+      <h3 class="wish-heading" id="wishModalHeading">挂上一颗冬日星愿 ⭐</h3>
+      <p class="wish-sub">写下你的愿望，它会伴着孔明灯飞上圣诞树，变成一颗专属发光挂饰</p>
+
+      <div class="wish-section">
+        <label class="wish-label">挑选挂饰图标</label>
+        <div class="icon-picker" id="iconPicker">
+          <button type="button" class="icon-choice active" data-icon="⭐" data-color="#ffe599">⭐</button>
+          <button type="button" class="icon-choice" data-icon="🐱" data-color="#ff9ebb">🐱</button>
+          <button type="button" class="icon-choice" data-icon="🧋" data-color="#fbbf24">🧋</button>
+          <button type="button" class="icon-choice" data-icon="🍰" data-color="#f472b6">🍰</button>
+          <button type="button" class="icon-choice" data-icon="💖" data-color="#fb7185">💖</button>
+          <button type="button" class="icon-choice" data-icon="❄️" data-color="#7dd3fc">❄️</button>
+        </div>
+      </div>
+
+      <div class="wish-section">
+        <label class="wish-label" for="wishInput">小呆猫的小愿望</label>
+        <textarea id="wishInput" class="wish-textarea" rows="3" maxlength="140" placeholder="写下想实现的小愿望，或者想对小狗说的话…"></textarea>
+        <div class="wish-presets" id="wishPresets"></div>
+      </div>
+
+      <button type="button" class="wish-submit" id="btnSubmitWish">挂上圣诞树 ✨</button>
+
+      <!-- Persistent Wishes List & Shareable Link -->
+      <div class="saved-wishes-panel">
+        <div class="saved-wishes-head">
+          <span class="saved-wishes-title">💾 本机已保存的心愿（本浏览器刷新保留）</span>
+          <button type="button" class="share-wishes-btn" id="btnShareWishes">🔗 复制带心愿链接</button>
+        </div>
+        <div class="saved-wishes-list" id="savedWishesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: HD Keepsake Poster Preview (WeChat Long-Press & Direct Download Friendly) -->
+  <div class="modal-backdrop" id="posterModal" aria-hidden="true">
+    <div class="modal-card poster-modal-card" role="dialog" aria-modal="true" aria-labelledby="posterModalHeading">
+      <button class="modal-close" data-close="posterModal" aria-label="关闭">✕</button>
+      <div class="coupons-modal-eyebrow">📸 WINTER KEEPSAKE · 专属星光留念</div>
+      <h3 class="coupons-modal-heading" id="posterModalHeading">冬日星光纪念卡 ✨</h3>
+      <p class="poster-tip">手机/微信内可<strong>直接长按下方图片保存相册</strong>，电脑可点击下方按钮下载高清大图～</p>
+      <div class="poster-preview-wrap">
+        <img id="posterPreviewImg" class="poster-preview-img" alt="送给小呆猫的极光圣诞树纪念卡" />
+      </div>
+      <div class="poster-actions">
+        <a id="btnDownloadPoster" class="wish-submit poster-download-link" download="送给小呆猫的极光纪念卡.png" href="#">⬇️ 下载高清纪念卡</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
